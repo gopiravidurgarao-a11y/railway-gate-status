@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Railway Gate Status</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background-color: #f0f0f0;
+        }
+        h1 {
+            margin-top: 50px;
+        }
+        .status {
+            font-size: 40px;
+            margin: 20px;
+            font-weight: bold;
+        }
+        .open {
+            color: green;
+        }
+        .closed {
+            color: red;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 10px;
+        }
+        .time {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Railway Gate Status</h1>
+
+<div id="status" class="status open">OPEN</div>
+<div class="time" id="time">Last Updated: --</div>
+
+<button onclick="setOpen()">Set OPEN</button>
+<button onclick="setClosed()">Set CLOSED</button>
+
+<script>
+    function setOpen() {
+        document.getElementById("status").innerText = "OPEN";
+        document.getElementById("status").className = "status open";
+        updateTime();
+    }
+
+    function setClosed() {
+        document.getElementById("status").innerText = "CLOSED";
+        document.getElementById("status").className = "status closed";
+        updateTime();
+    }
+
+    function updateTime() {
+        let now = new Date();
+        document.getElementById("time").innerText =
+            "Last Updated: " + now.toLocaleString();
+    }
+</script>
+
+</body>
+</html>
